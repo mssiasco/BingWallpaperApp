@@ -16,8 +16,6 @@ namespace BingWallpaperApp
 
         private void LoadSettings()
         {
-            txtJsonUrl.Text = _settings.JsonUrl;
-            txtBaseUrl.Text = _settings.BaseUrl;
             numInterval.Value = _settings.IntervalMinutes;
             cmbImageSize.Text = _settings.ImageSize;
             txtInventoryPath.Text = _settings.InventoryPath;
@@ -31,8 +29,6 @@ namespace BingWallpaperApp
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            _settings.JsonUrl = txtJsonUrl.Text;
-            _settings.BaseUrl = txtBaseUrl.Text;
             _settings.IntervalMinutes = (int)numInterval.Value;
             _settings.ImageSize = cmbImageSize.Text;
             _settings.InventoryPath = txtInventoryPath.Text;

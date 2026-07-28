@@ -6,8 +6,6 @@ namespace BingWallpaperApp
 {
     public class AppSettings
     {
-        public string JsonUrl { get; set; } = "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=en-US";
-        public string BaseUrl { get; set; } = "https://www.bing.com";
         public int IntervalMinutes { get; set; } = 60;
         public string ImageSize { get; set; } = "UHD";
         public string InventoryPath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "BingWallpapers");

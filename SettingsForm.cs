@@ -19,6 +19,7 @@ namespace BingWallpaperApp
             numInterval.Value = _settings.IntervalMinutes;
             cmbImageSize.Text = _settings.ImageSize;
             txtInventoryPath.Text = _settings.InventoryPath;
+            chkDiffMonitor.Checked = _settings.DiffMonitorWallpapers;
             chkUseProxy.Checked = _settings.UseProxy;
             txtProxyAddress.Text = _settings.ProxyAddress;
             numProxyPort.Value = _settings.ProxyPort;
@@ -32,6 +33,7 @@ namespace BingWallpaperApp
             _settings.IntervalMinutes = (int)numInterval.Value;
             _settings.ImageSize = cmbImageSize.Text;
             _settings.InventoryPath = txtInventoryPath.Text;
+            _settings.DiffMonitorWallpapers = chkDiffMonitor.Checked;
             _settings.UseProxy = chkUseProxy.Checked;
             _settings.ProxyAddress = txtProxyAddress.Text;
             _settings.ProxyPort = (int)numProxyPort.Value;

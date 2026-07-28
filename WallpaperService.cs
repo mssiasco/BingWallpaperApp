@@ -1,5 +1,6 @@
 using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -42,7 +43,7 @@ namespace BingWallpaperApp
                 }
             }
 
-            var client=new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
+            var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(30) };
             client.DefaultRequestHeaders.Add("user-agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36");
 
             return client;
@@ -56,16 +57,14 @@ namespace BingWallpaperApp
             foreach (char c in Path.GetInvalidFileNameChars())
                 fileName = fileName.Replace(c.ToString(), replacement);
 
-            // Remove trailing spaces and periods (invalid on Windows)
             fileName = fileName.Trim().TrimEnd('.', ' ');
 
-            // Avoid reserved Windows device names
             string[] reservedNames =
             {
-            "CON","PRN","AUX","NUL",
-            "COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9",
-            "LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"
-        };
+                "CON","PRN","AUX","NUL",
+                "COM1","COM2","COM3","COM4","COM5","COM6","COM7","COM8","COM9",
+                "LPT1","LPT2","LPT3","LPT4","LPT5","LPT6","LPT7","LPT8","LPT9"
+            };
 
             string name = Path.GetFileNameWithoutExtension(fileName);
             string extension = Path.GetExtension(fileName);
@@ -91,46 +90,86 @@ namespace BingWallpaperApp
                     if (!Directory.Exists(settings.InventoryPath))
                         Directory.CreateDirectory(settings.InventoryPath);
 
-                    // Pick a random 8-day block (0, 8, 16, or 24)
-                    Random random = new Random();
-                    int idx = (random.Next(0, 4) * 8);
+                    int imageCount = settings.DiffMonitorWallpapers ? MonitorService.GetMonitorCount() : 1;
+                    List<string> filePaths = await DownloadImages(client, settings, imageCount);
 
-                    string resolvedUrl = ResolveUrl(JsonUrlTemplate)
-                        .Replace("idx=0", $"idx={idx}")
-                        .Replace("n=1", "n=8");
-
-                    string json = await client.GetStringAsync(resolvedUrl);
-                    var obj = JObject.Parse(json);
-                    JArray images = (JArray)obj["images"];
-
-                    if (images == null || images.Count == 0)
+                    if (filePaths.Count == 0)
                         return "No wallpapers found.";
 
-                    // Pick one random image from the returned 8
-                    JObject image = (JObject)images[random.Next(images.Count)];
-
-                    string imagePath = image["url"].ToString();
-                    string title = $"{image["copyright"]}";
-
-                    imagePath = imagePath.Replace("1920x1080", settings.ImageSize);
-                    string imageUrl = BaseUrl.TrimEnd('/') + imagePath;
-
-                    string fileName = MakeValidFileName(title) + ".jpg";
-                    string filePath = Path.Combine(settings.InventoryPath, fileName);
-
-                    if (!File.Exists(filePath))
+                    if (imageCount > 1)
                     {
-                        byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
-                        await File.WriteAllBytesAsync(filePath, imageBytes);
+                        List<string> monitorPaths = await Task.Run(() => MonitorService.GetMonitorDevicePaths());
+                        if (monitorPaths.Count > 1)
+                        {
+                            bool result = await Task.Run(() => MonitorService.SetWallpaperPerMonitor(monitorPaths, filePaths));
+                            return result
+                                ? $"Wallpapers set: {string.Join(", ", filePaths.Select(Path.GetFileName))}"
+                                : "Failed to set wallpapers.";
+                        }
                     }
 
-                    bool result = await Task.Run(() => SetWallpaper(filePath));
-                    return result ? $"Wallpaper set: {fileName}" : "Failed to set wallpaper.";
+                    bool singleResult = await Task.Run(() => SetWallpaperAllMonitors(filePaths[0]));
+                    return singleResult ? $"Wallpaper set: {Path.GetFileName(filePaths[0])}" : "Failed to set wallpaper.";
                 }
                 catch (Exception ex)
                 {
                     return $"Error: {ex.Message}";
                 }
+            }
+        }
+
+        private async Task<List<string>> DownloadImages(HttpClient client, AppSettings settings, int count)
+        {
+            Random random = new Random();
+            var filePaths = new List<string>();
+
+            int idx = random.Next(0, 4) * 8;
+            string json = await FetchImageJson(client, idx);
+            var obj = JObject.Parse(json);
+            JArray images = (JArray)obj["images"];
+
+            if (images == null || images.Count == 0)
+                return filePaths;
+
+            for (int i = 0; i < count; i++)
+            {
+                JObject image = (JObject)images[random.Next(images.Count)];
+
+                string imagePath = image["url"].ToString().Replace("1920x1080", settings.ImageSize);
+                string imageUrl = BaseUrl.TrimEnd('/') + imagePath;
+                string fileName = MakeValidFileName($"{image["copyright"]}") + ".jpg";
+                string filePath = Path.Combine(settings.InventoryPath, fileName);
+
+                if (!File.Exists(filePath))
+                {
+                    byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
+                    await File.WriteAllBytesAsync(filePath, imageBytes);
+                }
+
+                filePaths.Add(filePath);
+            }
+
+            return filePaths;
+        }
+
+        private async Task<string> FetchImageJson(HttpClient client, int idx)
+        {
+            string resolvedUrl = ResolveUrl(JsonUrlTemplate)
+                .Replace("idx=0", $"idx={idx}")
+                .Replace("n=1", "n=8");
+
+            return await client.GetStringAsync(resolvedUrl);
+        }
+
+        private bool SetWallpaperAllMonitors(string path)
+        {
+            try
+            {
+                return SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
+            }
+            catch
+            {
+                return false;
             }
         }
 
@@ -154,18 +193,6 @@ namespace BingWallpaperApp
         {
             var rng = new Random();
             return url.Replace("{random_int}", rng.Next(0, 100).ToString());
-        }
-
-        private bool SetWallpaper(string path)
-        {
-            try
-            {
-                return SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, path, SPIF_UPDATEINIFILE | SPIF_SENDCHANGE);
-            }
-            catch
-            {
-                return false;
-            }
         }
     }
 }

@@ -15,6 +15,8 @@ namespace BingWallpaperApp
         public int ProxyPort { get; set; } = 8080;
         public string ProxyUsername { get; set; } = "";
         public string ProxyPassword { get; set; } = "";
+        public bool DiffMonitorWallpapers { get; set; } = false;
+        public bool AutoChange { get; set; } = true;
 
         private static readonly string SettingsDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

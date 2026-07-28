@@ -15,6 +15,7 @@ namespace BingWallpaperApp
         private AppSettings settings;
         private WallpaperService wallpaperService;
         private bool isWorking;
+        private ToolStripMenuItem autoChangeItem;
 
         public TrayApplicationContext()
         {
@@ -40,6 +41,11 @@ namespace BingWallpaperApp
             trayMenu.Items.Add("Change Wallpaper", null, OnChangeWallpaper);
             trayMenu.Items.Add("-");
 
+            autoChangeItem = new ToolStripMenuItem("Auto Change Wallpaper");
+            autoChangeItem.Checked = settings.AutoChange;
+            autoChangeItem.Click += OnAutoChange;
+            trayMenu.Items.Add(autoChangeItem);
+
             var autoStartItem = new ToolStripMenuItem("Auto Start with Windows");
             autoStartItem.Checked = settings.AutoStart;
             autoStartItem.Click += OnAutoStart;
@@ -60,7 +66,9 @@ namespace BingWallpaperApp
             wallpaperTimer = new System.Windows.Forms.Timer();
             wallpaperTimer.Interval = settings.IntervalMinutes * 60 * 1000;
             wallpaperTimer.Tick += async (s, e) => await WallpaperTimer_TickAsync();
-            wallpaperTimer.Start();
+
+            if (settings.AutoChange)
+                wallpaperTimer.Start();
 
             _ = WallpaperTimer_TickAsync();
         }
@@ -100,8 +108,25 @@ namespace BingWallpaperApp
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     wallpaperTimer.Interval = settings.IntervalMinutes * 60 * 1000;
+
+                    if (settings.AutoChange)
+                        wallpaperTimer.Start();
+                    else
+                        wallpaperTimer.Stop();
                 }
             }
+        }
+
+        private void OnAutoChange(object sender, EventArgs e)
+        {
+            autoChangeItem.Checked = !autoChangeItem.Checked;
+            settings.AutoChange = autoChangeItem.Checked;
+            settings.Save();
+
+            if (settings.AutoChange)
+                wallpaperTimer.Start();
+            else
+                wallpaperTimer.Stop();
         }
 
         private void OnAutoStart(object sender, EventArgs e)

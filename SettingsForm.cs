@@ -25,7 +25,10 @@ namespace BingWallpaperApp
             numProxyPort.Value = _settings.ProxyPort;
             txtProxyUsername.Text = _settings.ProxyUsername;
             txtProxyPassword.Text = _settings.ProxyPassword;
+            cmbImageSource.Text = _settings.ImageSource;
+            txtUnsplashAccessKey.Text = _settings.UnsplashAccessKey;
             UpdateProxyFields();
+            UpdateUnsplashFields();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -39,6 +42,8 @@ namespace BingWallpaperApp
             _settings.ProxyPort = (int)numProxyPort.Value;
             _settings.ProxyUsername = txtProxyUsername.Text;
             _settings.ProxyPassword = txtProxyPassword.Text;
+            _settings.ImageSource = cmbImageSource.Text;
+            _settings.UnsplashAccessKey = txtUnsplashAccessKey.Text;
             _settings.Save();
             DialogResult = DialogResult.OK;
             Close();
@@ -47,6 +52,18 @@ namespace BingWallpaperApp
         private void chkUseProxy_CheckedChanged(object sender, EventArgs e)
         {
             UpdateProxyFields();
+        }
+
+        private void cmbImageSource_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateUnsplashFields();
+        }
+
+        private void UpdateUnsplashFields()
+        {
+            bool isUnsplash = cmbImageSource.Text == "Unsplash";
+            txtUnsplashAccessKey.Enabled = isUnsplash;
+            lblUnsplashAccessKey.Enabled = isUnsplash;
         }
 
         private void UpdateProxyFields()

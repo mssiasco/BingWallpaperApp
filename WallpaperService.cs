@@ -8,6 +8,7 @@ using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Security.Policy;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace BingWallpaperApp
 {
@@ -121,6 +122,14 @@ namespace BingWallpaperApp
 
         private async Task<List<string>> DownloadImages(HttpClient client, AppSettings settings, int count)
         {
+            if (settings.ImageSource == "Unsplash")
+                return await DownloadUnsplashImages(client, settings, count);
+
+            return await DownloadBingImages(client, settings, count);
+        }
+
+        private async Task<List<string>> DownloadBingImages(HttpClient client, AppSettings settings, int count)
+        {
             Random random = new();
             var hashService = new FileHashService(client);
 
@@ -128,15 +137,14 @@ namespace BingWallpaperApp
 
             for (int i = 0; i < count; i++)
             {
-                //  int idx = random.Next(0, 4) * 8;
                 int idx = random.Next(0, 7);
-                int n = 1;
+                int n = 8;
                 if (idx == 7)
                 {
                     n = 8;
                 }
 
-                var mktList = new List<string> { "en-US", "ja-JP", "en-AU", "en-GB", "de-DE", "en-NZ", "en-CA", "en-IN", "fr-FR", "fr-CA", "it-IT", "es-ES", "pt-BR", "en-ROW" };
+                var mktList = new List<string> { "en-US" };
                 var mkt = mktList[random.Next(mktList.Count)];
 
                 string resolvedUrl = JsonUrlTemplate
@@ -153,27 +161,22 @@ namespace BingWallpaperApp
 
                 JObject image = (JObject)images[random.Next(images.Count)];
 
-
                 string imagePath = image["url"].ToString().Replace("1920x1080", settings.ImageSize);
                 string imageUrl = BaseUrl.TrimEnd('/') + imagePath;
-                byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
-                string imageHash = hashService.GetHashFromBytes(imageBytes); ;// image["hsh"].ToString();
-
+                string imageHash = hashService.GetHashFromBytes(System.Text.Encoding.UTF8.GetBytes(image["copyright"].ToString()));
 
                 string fileName = MakeValidFileName($"{image["copyright"]}") + "_" + imageHash + ".jpg";
                 string filePath = Path.Combine(settings.InventoryPath, fileName);
 
-                // Check if any file with this hash already exists in inventory directory
                 string existingFile = Directory.GetFiles(settings.InventoryPath, $"*_{imageHash}.jpg").FirstOrDefault();
 
                 if (existingFile != null)
                 {
-                    // Use existing file instead of downloading again
                     filePaths.Add(existingFile);
                 }
                 else if (!File.Exists(filePath))
                 {
-
+                    byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
                     await File.WriteAllBytesAsync(filePath, imageBytes);
                     filePaths.Add(filePath);
                 }
@@ -182,6 +185,65 @@ namespace BingWallpaperApp
                     filePaths.Add(filePath);
                 }
             }
+
+            return filePaths;
+        }
+
+        private async Task<List<string>> DownloadUnsplashImages(HttpClient client, AppSettings settings, int count)
+        {
+            if (string.IsNullOrWhiteSpace(settings.UnsplashAccessKey))
+            {
+                return new List<string>();
+            }
+
+            var hashService = new FileHashService(client);
+            List<string> filePaths = new();
+            string requestUrl = "https://api.unsplash.com/photos/random?orientation=landscape&content_filter=high&count=2&query=wallpaper";
+
+            var request = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+            request.Headers.Add("Authorization", $"Client-ID {settings.UnsplashAccessKey}");
+
+            string json = await client.SendAsync(request)
+                .ContinueWith(t => t.Result.Content.ReadAsStringAsync())
+                .Unwrap();
+
+            var images = JArray.Parse(json);
+            foreach (var image in images)
+            {
+
+                string photoId = image["id"]?.ToString() ?? Guid.NewGuid().ToString();
+                string imageUrl = image["urls"]?["full"]?.ToString();
+                string author = image["user"]?["name"]?.ToString() ?? "Unknown";
+                string description = image["alt_description"]?.ToString() ?? image["alt_description"]?.ToString() ?? "Unsplash";
+
+                if (string.IsNullOrEmpty(imageUrl))
+                    continue;
+
+                string imageHash = photoId;
+
+                string fileName = MakeValidFileName($"{description}") + "_" + imageHash + ".jpg";
+                string filePath = Path.Combine(settings.InventoryPath, fileName);
+
+                string existingFile = Directory.GetFiles(settings.InventoryPath, $"*_{imageHash}.jpg").FirstOrDefault();
+
+                if (existingFile != null)
+                {
+                    filePaths.Add(existingFile);
+                }
+                else if (!File.Exists(filePath))
+                {
+                    byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
+                    await File.WriteAllBytesAsync(filePath, imageBytes);
+                    filePaths.Add(filePath);
+                }
+                else
+                {
+                    filePaths.Add(filePath);
+                }
+            }
+
+
+
 
             return filePaths;
         }

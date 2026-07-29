@@ -39,6 +39,7 @@ namespace BingWallpaperApp
             trayMenu = new ContextMenuStrip();
             trayMenu.Items.Add("Settings", null, OnSettings);
             trayMenu.Items.Add("Change Wallpaper", null, OnChangeWallpaper);
+            trayMenu.Items.Add("Open Inventory Path", null, OnOpenInventoryPath);
             trayMenu.Items.Add("-");
 
             autoChangeItem = new ToolStripMenuItem("Auto Change Wallpaper");
@@ -154,6 +155,15 @@ namespace BingWallpaperApp
                 }
             }
             catch { }
+        }
+
+        private void OnOpenInventoryPath(object sender, EventArgs e)
+        {
+            var path = Environment.ExpandEnvironmentVariables(settings.InventoryPath);
+            if (Directory.Exists(path))
+            {
+                System.Diagnostics.Process.Start("explorer.exe", path);
+            }
         }
 
         private void OnExit(object sender, EventArgs e)

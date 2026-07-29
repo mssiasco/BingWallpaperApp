@@ -17,6 +17,8 @@ namespace BingWallpaperApp
         public string ProxyPassword { get; set; } = "";
         public bool DiffMonitorWallpapers { get; set; } = false;
         public bool AutoChange { get; set; } = true;
+        public string ImageSource { get; set; } = "Bing";
+        public string UnsplashAccessKey { get; set; } = "";
 
         private static readonly string SettingsDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Runtime.InteropServices;
+using System.Security.Policy;
 using System.Threading.Tasks;
 
 namespace BingWallpaperApp
@@ -19,7 +20,7 @@ namespace BingWallpaperApp
         private const int SPIF_UPDATEINIFILE = 0x01;
         private const int SPIF_SENDCHANGE = 0x02;
 
-        private const string JsonUrlTemplate = "https://www.bing.com/HPImageArchive.aspx?format=js&idx={random_int}&n=1";
+        private const string JsonUrlTemplate = "https://www.bing.com/HPImageArchive.aspx?format=js&idx={random_int}&n={n}&mkt={mkt}";
         private const string BaseUrl = "https://www.bing.com";
 
         private HttpClient CreateClient(AppSettings settings)
@@ -120,46 +121,72 @@ namespace BingWallpaperApp
 
         private async Task<List<string>> DownloadImages(HttpClient client, AppSettings settings, int count)
         {
-            Random random = new Random();
-            var filePaths = new List<string>();
+            Random random = new();
+            var hashService = new FileHashService(client);
 
-            int idx = random.Next(0, 4) * 8;
-            string json = await FetchImageJson(client, idx);
-            var obj = JObject.Parse(json);
-            JArray images = (JArray)obj["images"];
-
-            if (images == null || images.Count == 0)
-                return filePaths;
+            List<string> filePaths = new();
 
             for (int i = 0; i < count; i++)
             {
+                //  int idx = random.Next(0, 4) * 8;
+                int idx = random.Next(0, 7);
+                int n = 1;
+                if (idx == 7)
+                {
+                    n = 8;
+                }
+
+                var mktList = new List<string> { "en-US", "ja-JP", "en-AU", "en-GB", "de-DE", "en-NZ", "en-CA", "en-IN", "fr-FR", "fr-CA", "it-IT", "es-ES", "pt-BR", "en-ROW" };
+                var mkt = mktList[random.Next(mktList.Count)];
+
+                string resolvedUrl = JsonUrlTemplate
+                    .Replace("{random_int}", idx.ToString())
+                    .Replace("{mkt}", mkt)
+                    .Replace("{n}", n.ToString());
+
+                string json = await client.GetStringAsync(resolvedUrl);
+                var obj = JObject.Parse(json);
+                JArray images = (JArray)obj["images"];
+
+                if (images == null || images.Count == 0)
+                    return filePaths;
+
                 JObject image = (JObject)images[random.Next(images.Count)];
+
 
                 string imagePath = image["url"].ToString().Replace("1920x1080", settings.ImageSize);
                 string imageUrl = BaseUrl.TrimEnd('/') + imagePath;
-                string fileName = MakeValidFileName($"{image["copyright"]}") + ".jpg";
+                byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
+                string imageHash = hashService.GetHashFromBytes(imageBytes); ;// image["hsh"].ToString();
+
+
+                string fileName = MakeValidFileName($"{image["copyright"]}") + "_" + imageHash + ".jpg";
                 string filePath = Path.Combine(settings.InventoryPath, fileName);
 
-                if (!File.Exists(filePath))
-                {
-                    byte[] imageBytes = await client.GetByteArrayAsync(imageUrl);
-                    await File.WriteAllBytesAsync(filePath, imageBytes);
-                }
+                // Check if any file with this hash already exists in inventory directory
+                string existingFile = Directory.GetFiles(settings.InventoryPath, $"*_{imageHash}.jpg").FirstOrDefault();
 
-                filePaths.Add(filePath);
+                if (existingFile != null)
+                {
+                    // Use existing file instead of downloading again
+                    filePaths.Add(existingFile);
+                }
+                else if (!File.Exists(filePath))
+                {
+
+                    await File.WriteAllBytesAsync(filePath, imageBytes);
+                    filePaths.Add(filePath);
+                }
+                else
+                {
+                    filePaths.Add(filePath);
+                }
             }
 
             return filePaths;
         }
 
-        private async Task<string> FetchImageJson(HttpClient client, int idx)
-        {
-            string resolvedUrl = ResolveUrl(JsonUrlTemplate)
-                .Replace("idx=0", $"idx={idx}")
-                .Replace("n=1", "n=8");
 
-            return await client.GetStringAsync(resolvedUrl);
-        }
 
         private bool SetWallpaperAllMonitors(string path)
         {
@@ -189,10 +216,6 @@ namespace BingWallpaperApp
             }
         }
 
-        private string ResolveUrl(string url)
-        {
-            var rng = new Random();
-            return url.Replace("{random_int}", rng.Next(0, 100).ToString());
-        }
+
     }
 }

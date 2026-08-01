@@ -37,11 +37,21 @@ namespace BingWallpaperApp
             this.btnCancel = new System.Windows.Forms.Button();
             this.lblImageSource = new System.Windows.Forms.Label();
             this.cmbImageSource = new System.Windows.Forms.ComboBox();
+            this.grpUnsplash = new System.Windows.Forms.GroupBox();
             this.lblUnsplashAccessKey = new System.Windows.Forms.Label();
             this.txtUnsplashAccessKey = new System.Windows.Forms.TextBox();
+            this.lblUnsplashQuery = new System.Windows.Forms.Label();
+            this.txtUnsplashQuery = new System.Windows.Forms.TextBox();
+            this.lblUnsplashTopics = new System.Windows.Forms.Label();
+            this.txtUnsplashTopics = new System.Windows.Forms.TextBox();
+            this.lblUnsplashContentFilter = new System.Windows.Forms.Label();
+            this.cmbUnsplashContentFilter = new System.Windows.Forms.ComboBox();
+            this.lblUnsplashCollections = new System.Windows.Forms.Label();
+            this.txtUnsplashCollections = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.numInterval)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numProxyPort)).BeginInit();
             this.grpProxy.SuspendLayout();
+            this.grpUnsplash.SuspendLayout();
             this.SuspendLayout();
 
             this.lblInterval.AutoSize = true;
@@ -85,17 +95,61 @@ namespace BingWallpaperApp
             this.cmbImageSource.SelectedIndexChanged += new System.EventHandler(this.cmbImageSource_SelectedIndexChanged);
 
             this.lblUnsplashAccessKey.AutoSize = true;
-            this.lblUnsplashAccessKey.Location = new System.Drawing.Point(12, 135);
-            this.lblUnsplashAccessKey.Text = "Unsplash Access Key:";
+            this.lblUnsplashAccessKey.Location = new System.Drawing.Point(12, 27);
+            this.lblUnsplashAccessKey.Text = "Access Key:";
 
-            this.txtUnsplashAccessKey.Location = new System.Drawing.Point(130, 132);
-            this.txtUnsplashAccessKey.Size = new System.Drawing.Size(300, 20);
+            this.txtUnsplashAccessKey.Location = new System.Drawing.Point(120, 24);
+            this.txtUnsplashAccessKey.Size = new System.Drawing.Size(360, 20);
+
+            this.lblUnsplashQuery.AutoSize = true;
+            this.lblUnsplashQuery.Location = new System.Drawing.Point(12, 57);
+            this.lblUnsplashQuery.Text = "Query:";
+
+            this.txtUnsplashQuery.Location = new System.Drawing.Point(120, 54);
+            this.txtUnsplashQuery.Size = new System.Drawing.Size(360, 20);
+
+            this.lblUnsplashTopics.AutoSize = true;
+            this.lblUnsplashTopics.Location = new System.Drawing.Point(12, 87);
+            this.lblUnsplashTopics.Text = "Topics:";
+
+            this.txtUnsplashTopics.Location = new System.Drawing.Point(120, 84);
+            this.txtUnsplashTopics.Size = new System.Drawing.Size(360, 20);
+
+            this.lblUnsplashContentFilter.AutoSize = true;
+            this.lblUnsplashContentFilter.Location = new System.Drawing.Point(12, 117);
+            this.lblUnsplashContentFilter.Text = "Content Filter:";
+
+            this.cmbUnsplashContentFilter.Location = new System.Drawing.Point(120, 114);
+            this.cmbUnsplashContentFilter.Size = new System.Drawing.Size(100, 21);
+            this.cmbUnsplashContentFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbUnsplashContentFilter.Items.AddRange(new object[] { "high", "low" });
+
+            this.lblUnsplashCollections.AutoSize = true;
+            this.lblUnsplashCollections.Location = new System.Drawing.Point(12, 147);
+            this.lblUnsplashCollections.Text = "Collections:";
+
+            this.txtUnsplashCollections.Location = new System.Drawing.Point(120, 144);
+            this.txtUnsplashCollections.Size = new System.Drawing.Size(360, 20);
+
+            this.grpUnsplash.Location = new System.Drawing.Point(12, 135);
+            this.grpUnsplash.Size = new System.Drawing.Size(488, 175);
+            this.grpUnsplash.Text = "Unsplash";
+            this.grpUnsplash.Controls.Add(this.lblUnsplashAccessKey);
+            this.grpUnsplash.Controls.Add(this.txtUnsplashAccessKey);
+            this.grpUnsplash.Controls.Add(this.lblUnsplashQuery);
+            this.grpUnsplash.Controls.Add(this.txtUnsplashQuery);
+            this.grpUnsplash.Controls.Add(this.lblUnsplashTopics);
+            this.grpUnsplash.Controls.Add(this.txtUnsplashTopics);
+            this.grpUnsplash.Controls.Add(this.lblUnsplashContentFilter);
+            this.grpUnsplash.Controls.Add(this.cmbUnsplashContentFilter);
+            this.grpUnsplash.Controls.Add(this.lblUnsplashCollections);
+            this.grpUnsplash.Controls.Add(this.txtUnsplashCollections);
 
             this.chkDiffMonitor.AutoSize = true;
-            this.chkDiffMonitor.Location = new System.Drawing.Point(12, 165);
+            this.chkDiffMonitor.Location = new System.Drawing.Point(12, 325);
             this.chkDiffMonitor.Text = "Different wallpaper per monitor";
 
-            this.grpProxy.Location = new System.Drawing.Point(12, 195);
+            this.grpProxy.Location = new System.Drawing.Point(12, 355);
             this.grpProxy.Size = new System.Drawing.Size(488, 105);
             this.grpProxy.Text = "Proxy";
             this.grpProxy.Controls.Add(this.chkUseProxy);
@@ -145,19 +199,19 @@ namespace BingWallpaperApp
             this.txtProxyPassword.Size = new System.Drawing.Size(150, 20);
             this.txtProxyPassword.UseSystemPasswordChar = true;
 
-            this.btnSave.Location = new System.Drawing.Point(325, 315);
+            this.btnSave.Location = new System.Drawing.Point(325, 475);
             this.btnSave.Size = new System.Drawing.Size(75, 23);
             this.btnSave.Text = "Save";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
 
-            this.btnCancel.Location = new System.Drawing.Point(410, 315);
+            this.btnCancel.Location = new System.Drawing.Point(410, 475);
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(514, 350);
+            this.ClientSize = new System.Drawing.Size(514, 515);
             this.Controls.Add(this.lblInterval);
             this.Controls.Add(this.numInterval);
             this.Controls.Add(this.lblImageSize);
@@ -167,8 +221,7 @@ namespace BingWallpaperApp
             this.Controls.Add(this.btnBrowse);
             this.Controls.Add(this.lblImageSource);
             this.Controls.Add(this.cmbImageSource);
-            this.Controls.Add(this.lblUnsplashAccessKey);
-            this.Controls.Add(this.txtUnsplashAccessKey);
+            this.Controls.Add(this.grpUnsplash);
             this.Controls.Add(this.chkDiffMonitor);
             this.Controls.Add(this.grpProxy);
             this.Controls.Add(this.btnSave);
@@ -182,6 +235,8 @@ namespace BingWallpaperApp
             ((System.ComponentModel.ISupportInitialize)(this.numProxyPort)).EndInit();
             this.grpProxy.ResumeLayout(false);
             this.grpProxy.PerformLayout();
+            this.grpUnsplash.ResumeLayout(false);
+            this.grpUnsplash.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -208,7 +263,16 @@ namespace BingWallpaperApp
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Label lblImageSource;
         private System.Windows.Forms.ComboBox cmbImageSource;
+        private System.Windows.Forms.GroupBox grpUnsplash;
         private System.Windows.Forms.Label lblUnsplashAccessKey;
         private System.Windows.Forms.TextBox txtUnsplashAccessKey;
+        private System.Windows.Forms.Label lblUnsplashQuery;
+        private System.Windows.Forms.TextBox txtUnsplashQuery;
+        private System.Windows.Forms.Label lblUnsplashTopics;
+        private System.Windows.Forms.TextBox txtUnsplashTopics;
+        private System.Windows.Forms.Label lblUnsplashContentFilter;
+        private System.Windows.Forms.ComboBox cmbUnsplashContentFilter;
+        private System.Windows.Forms.Label lblUnsplashCollections;
+        private System.Windows.Forms.TextBox txtUnsplashCollections;
     }
 }

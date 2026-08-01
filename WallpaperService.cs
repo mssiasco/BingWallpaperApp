@@ -198,7 +198,16 @@ namespace BingWallpaperApp
 
             var hashService = new FileHashService(client);
             List<string> filePaths = new();
-            string requestUrl = "https://api.unsplash.com/photos/random?orientation=landscape&content_filter=high&count=2&query=wallpaper";
+            string requestUrl = "https://api.unsplash.com/photos/random?orientation=landscape&count={count}&query={query}&content_filter={content_filter}";
+
+            requestUrl = requestUrl.Replace("{query}", Uri.EscapeDataString(settings.UnsplashQuery ?? "wallpaper"));
+            requestUrl = requestUrl.Replace("{count}", count.ToString());
+            requestUrl = requestUrl.Replace("{content_filter}", Uri.EscapeDataString(settings.UnsplashContentFilter ?? "high"));
+
+            if (!string.IsNullOrWhiteSpace(settings.UnsplashTopics))
+                requestUrl += $"&topics={Uri.EscapeDataString(settings.UnsplashTopics)}";
+            if (!string.IsNullOrWhiteSpace(settings.UnsplashCollections))
+                requestUrl += $"&collections={Uri.EscapeDataString(settings.UnsplashCollections)}";
 
             var request = new HttpRequestMessage(HttpMethod.Get, requestUrl);
             request.Headers.Add("Authorization", $"Client-ID {settings.UnsplashAccessKey}");

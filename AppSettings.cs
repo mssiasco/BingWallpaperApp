@@ -19,6 +19,10 @@ namespace BingWallpaperApp
         public bool AutoChange { get; set; } = true;
         public string ImageSource { get; set; } = "Bing";
         public string UnsplashAccessKey { get; set; } = "";
+        public string UnsplashQuery { get; set; } = "wallpaper";
+        public string UnsplashTopics { get; set; } = "";
+        public string UnsplashContentFilter { get; set; } = "high";
+        public string UnsplashCollections { get; set; } = "";
 
         private static readonly string SettingsDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

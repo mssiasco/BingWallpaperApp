@@ -27,6 +27,10 @@ namespace BingWallpaperApp
             txtProxyPassword.Text = _settings.ProxyPassword;
             cmbImageSource.Text = _settings.ImageSource;
             txtUnsplashAccessKey.Text = _settings.UnsplashAccessKey;
+            txtUnsplashQuery.Text = _settings.UnsplashQuery;
+            txtUnsplashTopics.Text = _settings.UnsplashTopics;
+            cmbUnsplashContentFilter.Text = _settings.UnsplashContentFilter;
+            txtUnsplashCollections.Text = _settings.UnsplashCollections;
             UpdateProxyFields();
             UpdateUnsplashFields();
         }
@@ -44,6 +48,10 @@ namespace BingWallpaperApp
             _settings.ProxyPassword = txtProxyPassword.Text;
             _settings.ImageSource = cmbImageSource.Text;
             _settings.UnsplashAccessKey = txtUnsplashAccessKey.Text;
+            _settings.UnsplashQuery = txtUnsplashQuery.Text;
+            _settings.UnsplashTopics = txtUnsplashTopics.Text;
+            _settings.UnsplashContentFilter = cmbUnsplashContentFilter.Text;
+            _settings.UnsplashCollections = txtUnsplashCollections.Text;
             _settings.Save();
             DialogResult = DialogResult.OK;
             Close();
@@ -62,8 +70,7 @@ namespace BingWallpaperApp
         private void UpdateUnsplashFields()
         {
             bool isUnsplash = cmbImageSource.Text == "Unsplash";
-            txtUnsplashAccessKey.Enabled = isUnsplash;
-            lblUnsplashAccessKey.Enabled = isUnsplash;
+            grpUnsplash.Enabled = isUnsplash;
         }
 
         private void UpdateProxyFields()

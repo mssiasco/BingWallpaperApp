@@ -1,14 +1,13 @@
-﻿using System;
+﻿#nullable enable
+using System;
 using System.Buffers;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Buffers;
-using System.Collections.Generic;
-using System.Security.Cryptography;
-using System.Linq;
 
 
 namespace BingWallpaperApp
@@ -568,7 +567,7 @@ namespace BingWallpaperApp
         /// <summary>
         /// Reads the last N bytes from a stream of unknown length using a circular buffer.
         /// </summary>
-        private static async Task<byte[]> ReadLastBytesFromStreamUnknownLengthAsync(
+        private static async Task<byte[]?> ReadLastBytesFromStreamUnknownLengthAsync(
             Stream stream,
             int length,
             CancellationToken cancellationToken)

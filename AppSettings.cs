@@ -23,6 +23,7 @@ namespace BingWallpaperApp
         public string UnsplashTopics { get; set; } = "";
         public string UnsplashContentFilter { get; set; } = "high";
         public string UnsplashCollections { get; set; } = "";
+        public bool UseLocalWhenOffline { get; set; } = true;
 
         private static readonly string SettingsDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),

@@ -85,7 +85,11 @@ namespace BingWallpaperApp
             {
                 bool online = await CheckInternetAsync(client, "http://www.google.com/gen_204");
                 if (!online)
+                {
+                    if (settings.UseLocalWhenOffline)
+                        return await SetLocalInventoryWallpaperAsync(settings);
                     return null;
+                }
 
                 try
                 {
@@ -259,6 +263,50 @@ namespace BingWallpaperApp
 
 
 
+        private async Task<string> SetLocalInventoryWallpaperAsync(AppSettings settings)
+        {
+            try
+            {
+                string inventoryPath = Environment.ExpandEnvironmentVariables(settings.InventoryPath);
+                if (!Directory.Exists(inventoryPath))
+                    return "No internet and inventory folder not found.";
+
+                var files = Directory.GetFiles(inventoryPath)
+                    .Where(f => f.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase)
+                             || f.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase)
+                             || f.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+                             || f.EndsWith(".bmp", StringComparison.OrdinalIgnoreCase)
+                             || f.EndsWith(".webp", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                if (files.Count == 0)
+                    return "No internet and no local wallpapers found in inventory.";
+
+                Random random = new();
+
+                if (settings.DiffMonitorWallpapers && MonitorService.GetMonitorCount() > 1)
+                {
+                    List<string> monitorPaths = await Task.Run(() => MonitorService.GetMonitorDevicePaths());
+                    if (monitorPaths.Count > 1)
+                    {
+                        List<string> chosen = files.OrderBy(_ => random.Next()).Take(monitorPaths.Count).ToList();
+                        bool result = await Task.Run(() => MonitorService.SetWallpaperPerMonitor(monitorPaths, chosen));
+                        return result
+                            ? $"Local wallpapers set: {string.Join(", ", chosen.Select(Path.GetFileName))}"
+                            : "Failed to set local wallpapers.";
+                    }
+                }
+
+                string filePath = files[random.Next(files.Count)];
+                bool singleResult = await Task.Run(() => SetWallpaperAllMonitors(filePath));
+                return singleResult ? $"Local wallpaper set: {Path.GetFileName(filePath)}" : "Failed to set local wallpaper.";
+            }
+            catch (Exception ex)
+            {
+                return $"Error: {ex.Message}";
+            }
+        }
+
         private bool SetWallpaperAllMonitors(string path)
         {
             try
@@ -277,8 +325,11 @@ namespace BingWallpaperApp
             {
                 using (var request = new HttpRequestMessage(HttpMethod.Head, url))
                 {
-                    var response = await client.SendAsync(request);
-                    return response.IsSuccessStatusCode;
+                    using (var timeoutCts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(1)))
+                    {
+                        var response = await client.SendAsync(request, timeoutCts.Token);
+                        return response.IsSuccessStatusCode;
+                    }
                 }
             }
             catch

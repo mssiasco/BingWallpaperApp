@@ -20,6 +20,7 @@ namespace BingWallpaperApp
             cmbImageSize.Text = _settings.ImageSize;
             txtInventoryPath.Text = _settings.InventoryPath;
             chkDiffMonitor.Checked = _settings.DiffMonitorWallpapers;
+            chkUseLocalWhenOffline.Checked = _settings.UseLocalWhenOffline;
             chkUseProxy.Checked = _settings.UseProxy;
             txtProxyAddress.Text = _settings.ProxyAddress;
             numProxyPort.Value = _settings.ProxyPort;
@@ -41,6 +42,7 @@ namespace BingWallpaperApp
             _settings.ImageSize = cmbImageSize.Text;
             _settings.InventoryPath = txtInventoryPath.Text;
             _settings.DiffMonitorWallpapers = chkDiffMonitor.Checked;
+            _settings.UseLocalWhenOffline = chkUseLocalWhenOffline.Checked;
             _settings.UseProxy = chkUseProxy.Checked;
             _settings.ProxyAddress = txtProxyAddress.Text;
             _settings.ProxyPort = (int)numProxyPort.Value;

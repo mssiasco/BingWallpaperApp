@@ -225,7 +225,16 @@ namespace BingWallpaperApp
             {
 
                 string photoId = image["id"]?.ToString() ?? Guid.NewGuid().ToString();
-                string imageUrl = image["urls"]?["full"]?.ToString();
+                string imageUrl = image["urls"]?["raw"]?.ToString();
+                var imageParams = new List<string>();
+                if (settings.UnsplashQualityEnabled)
+                    imageParams.Add($"q={settings.UnsplashQuality}");
+                if (settings.UnsplashNREnabled)
+                    imageParams.Add($"nr={settings.UnsplashNR}");
+                if (settings.UnsplashNRSEnabled)
+                    imageParams.Add($"nrs={settings.UnsplashNRS}");
+                if (imageParams.Count > 0)
+                    imageUrl += "&" + string.Join("&", imageParams);
                 string author = image["user"]?["name"]?.ToString() ?? "Unknown";
                 string description = image["alt_description"]?.ToString() ?? image["alt_description"]?.ToString() ?? "Unsplash";
 
@@ -325,7 +334,7 @@ namespace BingWallpaperApp
             {
                 using (var request = new HttpRequestMessage(HttpMethod.Head, url))
                 {
-                    using (var timeoutCts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(1)))
+                    using (var timeoutCts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(5)))
                     {
                         var response = await client.SendAsync(request, timeoutCts.Token);
                         return response.IsSuccessStatusCode;

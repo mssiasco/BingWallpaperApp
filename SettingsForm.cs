@@ -32,6 +32,13 @@ namespace BingWallpaperApp
             txtUnsplashTopics.Text = _settings.UnsplashTopics;
             cmbUnsplashContentFilter.Text = _settings.UnsplashContentFilter;
             txtUnsplashCollections.Text = _settings.UnsplashCollections;
+            numUnsplashQuality.Value = _settings.UnsplashQuality;
+            chkUnsplashQuality.Checked = _settings.UnsplashQualityEnabled;
+            numUnsplashNR.Value = _settings.UnsplashNR;
+            chkUnsplashNR.Checked = _settings.UnsplashNREnabled;
+            numUnsplashNRS.Value = _settings.UnsplashNRS;
+            chkUnsplashNRS.Checked = _settings.UnsplashNRSEnabled;
+            UpdateUnsplashFields();
             UpdateProxyFields();
             UpdateUnsplashFields();
         }
@@ -54,6 +61,12 @@ namespace BingWallpaperApp
             _settings.UnsplashTopics = txtUnsplashTopics.Text;
             _settings.UnsplashContentFilter = cmbUnsplashContentFilter.Text;
             _settings.UnsplashCollections = txtUnsplashCollections.Text;
+            _settings.UnsplashQuality = (int)numUnsplashQuality.Value;
+            _settings.UnsplashQualityEnabled = chkUnsplashQuality.Checked;
+            _settings.UnsplashNR = (int)numUnsplashNR.Value;
+            _settings.UnsplashNREnabled = chkUnsplashNR.Checked;
+            _settings.UnsplashNRS = (int)numUnsplashNRS.Value;
+            _settings.UnsplashNRSEnabled = chkUnsplashNRS.Checked;
             _settings.Save();
             DialogResult = DialogResult.OK;
             Close();
@@ -73,6 +86,21 @@ namespace BingWallpaperApp
         {
             bool isUnsplash = cmbImageSource.Text == "Unsplash";
             grpUnsplash.Enabled = isUnsplash;
+        }
+
+        private void chkUnsplashQuality_CheckedChanged(object sender, EventArgs e)
+        {
+            numUnsplashQuality.Enabled = chkUnsplashQuality.Checked;
+        }
+
+        private void chkUnsplashNR_CheckedChanged(object sender, EventArgs e)
+        {
+            numUnsplashNR.Enabled = chkUnsplashNR.Checked;
+        }
+
+        private void chkUnsplashNRS_CheckedChanged(object sender, EventArgs e)
+        {
+            numUnsplashNRS.Enabled = chkUnsplashNRS.Checked;
         }
 
         private void UpdateProxyFields()

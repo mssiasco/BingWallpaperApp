@@ -85,7 +85,8 @@ namespace BingWallpaperApp
         private void UpdateUnsplashFields()
         {
             bool isUnsplash = cmbImageSource.Text == "Unsplash";
-            grpUnsplash.Enabled = isUnsplash;
+            grpUnsplash.Visible = isUnsplash;
+            grpBing.Visible = !isUnsplash;
         }
 
         private void chkUnsplashQuality_CheckedChanged(object sender, EventArgs e)

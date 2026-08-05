@@ -209,14 +209,14 @@ namespace BingWallpaperApp
             this.grpUnsplash.Controls.Add(this.numUnsplashNRS);
 
             this.chkDiffMonitor.AutoSize = true;
-            this.chkDiffMonitor.Location = new System.Drawing.Point(12, 415);
+            this.chkDiffMonitor.Location = new System.Drawing.Point(12, 455);
             this.chkDiffMonitor.Text = "Different wallpaper per monitor";
 
             this.chkUseLocalWhenOffline.AutoSize = true;
-            this.chkUseLocalWhenOffline.Location = new System.Drawing.Point(12, 440);
+            this.chkUseLocalWhenOffline.Location = new System.Drawing.Point(12, 480);
             this.chkUseLocalWhenOffline.Text = "Use local images from inventory when offline";
 
-            this.grpProxy.Location = new System.Drawing.Point(12, 470);
+            this.grpProxy.Location = new System.Drawing.Point(12, 510);
             this.grpProxy.Size = new System.Drawing.Size(488, 105);
             this.grpProxy.Text = "Proxy";
             this.grpProxy.Controls.Add(this.chkUseProxy);
@@ -266,23 +266,22 @@ namespace BingWallpaperApp
             this.txtProxyPassword.Size = new System.Drawing.Size(150, 20);
             this.txtProxyPassword.UseSystemPasswordChar = true;
 
-            this.btnSave.Location = new System.Drawing.Point(325, 590);
+            this.btnSave.Location = new System.Drawing.Point(325, 630);
             this.btnSave.Size = new System.Drawing.Size(75, 23);
             this.btnSave.Text = "Save";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
 
-            this.btnCancel.Location = new System.Drawing.Point(410, 590);
+            this.btnCancel.Location = new System.Drawing.Point(410, 630);
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(514, 630);
+            this.ClientSize = new System.Drawing.Size(514, 670);
             this.Controls.Add(this.lblInterval);
             this.Controls.Add(this.numInterval);
-            this.Controls.Add(this.lblImageSize);
-            this.Controls.Add(this.cmbImageSize);
+            this.Controls.Add(this.grpBing);
             this.Controls.Add(this.lblInventoryPath);
             this.Controls.Add(this.txtInventoryPath);
             this.Controls.Add(this.btnBrowse);
@@ -306,6 +305,8 @@ namespace BingWallpaperApp
             ((System.ComponentModel.ISupportInitialize)(this.numUnsplashNRS)).EndInit();
             this.grpProxy.ResumeLayout(false);
             this.grpProxy.PerformLayout();
+            this.grpBing.ResumeLayout(false);
+            this.grpBing.PerformLayout();
             this.grpUnsplash.ResumeLayout(false);
             this.grpUnsplash.PerformLayout();
             this.ResumeLayout(false);
@@ -316,6 +317,7 @@ namespace BingWallpaperApp
         private System.Windows.Forms.NumericUpDown numInterval;
         private System.Windows.Forms.Label lblImageSize;
         private System.Windows.Forms.ComboBox cmbImageSize;
+        private System.Windows.Forms.GroupBox grpBing;
         private System.Windows.Forms.Label lblInventoryPath;
         private System.Windows.Forms.TextBox txtInventoryPath;
         private System.Windows.Forms.Button btnBrowse;

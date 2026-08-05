@@ -129,6 +129,9 @@ namespace BingWallpaperApp
             if (settings.ImageSource == "Unsplash")
                 return await DownloadUnsplashImages(client, settings, count);
 
+            if (settings.ImageSource == "Spotlight")
+                return await DownloadSpotlightImages(client, settings, count);
+
             return await DownloadBingImages(client, settings, count);
         }
 
@@ -266,6 +269,62 @@ namespace BingWallpaperApp
 
 
 
+
+            return filePaths;
+        }
+
+
+        private async Task<List<string>> DownloadSpotlightImages(HttpClient client, AppSettings settings, int count)
+        {
+            var spotlightApi = new SpotlightApi(client);
+            var hashService = new FileHashService(client);
+            List<string> filePaths = new();
+
+            string locale = string.IsNullOrWhiteSpace(settings.SpotlightLocale) || settings.SpotlightLocale == "Auto"
+                ? null
+                : settings.SpotlightLocale;
+
+            var apiver = string.Equals(settings.SpotlightApiVersion, "v3", StringComparison.OrdinalIgnoreCase)
+                ? SpotlightApi.Version.v3
+                : SpotlightApi.Version.v4;
+
+            var images = await spotlightApi.GetImageUrlsAsync(portrait: false, locale: locale, apiver: apiver);
+
+            var candidates = images.OrderBy(_ => Guid.NewGuid()).ToList();
+
+            foreach (var img in candidates)
+            {
+                if (filePaths.Count >= count)
+                    break;
+
+                string imageHash = !string.IsNullOrWhiteSpace(img.Sha256)
+                    ? img.Sha256
+                    : hashService.GetHashFromBytes(System.Text.Encoding.UTF8.GetBytes(img.Uri));
+
+                string title = !string.IsNullOrWhiteSpace(img.Title) ? img.Title
+                    : !string.IsNullOrWhiteSpace(img.FileName) ? img.FileName
+                    : "Spotlight";
+
+                string fileName = MakeValidFileName(title) + "_" + imageHash + ".jpg";
+                string filePath = Path.Combine(settings.InventoryPath, fileName);
+
+                string existingFile = Directory.GetFiles(settings.InventoryPath, $"*_{imageHash}.jpg").FirstOrDefault();
+
+                if (existingFile != null)
+                {
+                    filePaths.Add(existingFile);
+                }
+                else if (!File.Exists(filePath))
+                {
+                    byte[] imageBytes = await client.GetByteArrayAsync(img.Uri);
+                    await File.WriteAllBytesAsync(filePath, imageBytes);
+                    filePaths.Add(filePath);
+                }
+                else
+                {
+                    filePaths.Add(filePath);
+                }
+            }
 
             return filePaths;
         }

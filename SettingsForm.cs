@@ -38,9 +38,10 @@ namespace BingWallpaperApp
             chkUnsplashNR.Checked = _settings.UnsplashNREnabled;
             numUnsplashNRS.Value = _settings.UnsplashNRS;
             chkUnsplashNRS.Checked = _settings.UnsplashNRSEnabled;
-            UpdateUnsplashFields();
+            cmbSpotlightLocale.Text = _settings.SpotlightLocale;
+            cmbSpotlightApi.Text = _settings.SpotlightApiVersion;
+            UpdateSourceFields();
             UpdateProxyFields();
-            UpdateUnsplashFields();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -67,6 +68,8 @@ namespace BingWallpaperApp
             _settings.UnsplashNREnabled = chkUnsplashNR.Checked;
             _settings.UnsplashNRS = (int)numUnsplashNRS.Value;
             _settings.UnsplashNRSEnabled = chkUnsplashNRS.Checked;
+            _settings.SpotlightLocale = cmbSpotlightLocale.Text;
+            _settings.SpotlightApiVersion = cmbSpotlightApi.Text;
             _settings.Save();
             DialogResult = DialogResult.OK;
             Close();
@@ -79,14 +82,16 @@ namespace BingWallpaperApp
 
         private void cmbImageSource_SelectedIndexChanged(object sender, EventArgs e)
         {
-            UpdateUnsplashFields();
+            UpdateSourceFields();
         }
 
-        private void UpdateUnsplashFields()
+        private void UpdateSourceFields()
         {
             bool isUnsplash = cmbImageSource.Text == "Unsplash";
+            bool isSpotlight = cmbImageSource.Text == "Spotlight";
             grpUnsplash.Visible = isUnsplash;
-            grpBing.Visible = !isUnsplash;
+            grpSpotlight.Visible = isSpotlight;
+            grpBing.Visible = !isUnsplash && !isSpotlight;
         }
 
         private void chkUnsplashQuality_CheckedChanged(object sender, EventArgs e)

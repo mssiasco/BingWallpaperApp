@@ -59,6 +59,12 @@ namespace BingWallpaperApp
             this.lblUnsplashNRS = new System.Windows.Forms.Label();
             this.chkUnsplashNRS = new System.Windows.Forms.CheckBox();
             this.numUnsplashNRS = new System.Windows.Forms.NumericUpDown();
+            this.grpSpotlight = new System.Windows.Forms.GroupBox();
+            this.lblSpotlightLocale = new System.Windows.Forms.Label();
+            this.cmbSpotlightLocale = new System.Windows.Forms.ComboBox();
+            this.lblSpotlightApi = new System.Windows.Forms.Label();
+            this.cmbSpotlightApi = new System.Windows.Forms.ComboBox();
+            this.tblRoot = new System.Windows.Forms.TableLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)(this.numInterval)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUnsplashQuality)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numUnsplashNR)).BeginInit();
@@ -67,13 +73,15 @@ namespace BingWallpaperApp
             this.grpProxy.SuspendLayout();
             this.grpBing.SuspendLayout();
             this.grpUnsplash.SuspendLayout();
+            this.grpSpotlight.SuspendLayout();
+            this.tblRoot.SuspendLayout();
             this.SuspendLayout();
 
             this.lblInterval.AutoSize = true;
-            this.lblInterval.Location = new System.Drawing.Point(12, 15);
+            this.lblInterval.Margin = new System.Windows.Forms.Padding(0, 8, 4, 8);
             this.lblInterval.Text = "Interval (minutes):";
 
-            this.numInterval.Location = new System.Drawing.Point(130, 12);
+            this.numInterval.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.numInterval.Size = new System.Drawing.Size(100, 20);
             this.numInterval.Minimum = 1;
             this.numInterval.Maximum = 1440;
@@ -87,32 +95,31 @@ namespace BingWallpaperApp
             this.cmbImageSize.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbImageSize.Items.AddRange(new object[] { "UHD", "1920x1080", "1366x768" });
 
-            this.grpBing.Location = new System.Drawing.Point(12, 45);
             this.grpBing.Size = new System.Drawing.Size(488, 60);
             this.grpBing.Text = "Bing";
             this.grpBing.Controls.Add(this.lblImageSize);
             this.grpBing.Controls.Add(this.cmbImageSize);
 
             this.lblInventoryPath.AutoSize = true;
-            this.lblInventoryPath.Location = new System.Drawing.Point(12, 115);
+            this.lblInventoryPath.Margin = new System.Windows.Forms.Padding(0, 8, 4, 8);
             this.lblInventoryPath.Text = "Inventory Path:";
 
-            this.txtInventoryPath.Location = new System.Drawing.Point(130, 112);
+            this.txtInventoryPath.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.txtInventoryPath.Size = new System.Drawing.Size(300, 20);
 
-            this.btnBrowse.Location = new System.Drawing.Point(440, 110);
+            this.btnBrowse.Margin = new System.Windows.Forms.Padding(4, 2, 0, 2);
             this.btnBrowse.Size = new System.Drawing.Size(60, 23);
             this.btnBrowse.Text = "Browse...";
             this.btnBrowse.Click += new System.EventHandler(this.btnBrowse_Click);
 
             this.lblImageSource.AutoSize = true;
-            this.lblImageSource.Location = new System.Drawing.Point(12, 145);
+            this.lblImageSource.Margin = new System.Windows.Forms.Padding(0, 8, 4, 8);
             this.lblImageSource.Text = "Image Source:";
 
-            this.cmbImageSource.Location = new System.Drawing.Point(130, 142);
+            this.cmbImageSource.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
             this.cmbImageSource.Size = new System.Drawing.Size(100, 21);
             this.cmbImageSource.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbImageSource.Items.AddRange(new object[] { "Bing", "Unsplash" });
+            this.cmbImageSource.Items.AddRange(new object[] { "Bing", "Unsplash", "Spotlight" });
             this.cmbImageSource.SelectedIndexChanged += new System.EventHandler(this.cmbImageSource_SelectedIndexChanged);
 
             this.lblUnsplashAccessKey.AutoSize = true;
@@ -188,7 +195,6 @@ namespace BingWallpaperApp
             this.numUnsplashNRS.Maximum = 100;
             this.numUnsplashNRS.Value = 20;
 
-            this.grpUnsplash.Location = new System.Drawing.Point(12, 175);
             this.grpUnsplash.Size = new System.Drawing.Size(488, 265);
             this.grpUnsplash.Text = "Unsplash";
             this.grpUnsplash.Controls.Add(this.lblUnsplashAccessKey);
@@ -208,15 +214,39 @@ namespace BingWallpaperApp
             this.grpUnsplash.Controls.Add(this.chkUnsplashNRS);
             this.grpUnsplash.Controls.Add(this.numUnsplashNRS);
 
+            this.lblSpotlightLocale.AutoSize = true;
+            this.lblSpotlightLocale.Location = new System.Drawing.Point(12, 30);
+            this.lblSpotlightLocale.Text = "Locale:";
+
+            this.cmbSpotlightLocale.Location = new System.Drawing.Point(120, 27);
+            this.cmbSpotlightLocale.Size = new System.Drawing.Size(150, 21);
+            this.cmbSpotlightLocale.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSpotlightLocale.Items.AddRange(new object[] { "Auto", "en-US", "zh-CN", "de-DE", "fr-FR", "ja-JP", "ru-RU", "es-ES", "it-IT", "pt-BR", "ko-KR", "nl-NL" });
+
+            this.lblSpotlightApi.AutoSize = true;
+            this.lblSpotlightApi.Location = new System.Drawing.Point(12, 60);
+            this.lblSpotlightApi.Text = "API Version:";
+
+            this.cmbSpotlightApi.Location = new System.Drawing.Point(120, 57);
+            this.cmbSpotlightApi.Size = new System.Drawing.Size(100, 21);
+            this.cmbSpotlightApi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSpotlightApi.Items.AddRange(new object[] { "v4", "v3" });
+
+            this.grpSpotlight.Size = new System.Drawing.Size(488, 90);
+            this.grpSpotlight.Text = "Spotlight";
+            this.grpSpotlight.Controls.Add(this.lblSpotlightLocale);
+            this.grpSpotlight.Controls.Add(this.cmbSpotlightLocale);
+            this.grpSpotlight.Controls.Add(this.lblSpotlightApi);
+            this.grpSpotlight.Controls.Add(this.cmbSpotlightApi);
+
             this.chkDiffMonitor.AutoSize = true;
-            this.chkDiffMonitor.Location = new System.Drawing.Point(12, 455);
+            this.chkDiffMonitor.Margin = new System.Windows.Forms.Padding(0, 6, 0, 2);
             this.chkDiffMonitor.Text = "Different wallpaper per monitor";
 
             this.chkUseLocalWhenOffline.AutoSize = true;
-            this.chkUseLocalWhenOffline.Location = new System.Drawing.Point(12, 480);
+            this.chkUseLocalWhenOffline.Margin = new System.Windows.Forms.Padding(0, 2, 0, 6);
             this.chkUseLocalWhenOffline.Text = "Use local images from inventory when offline";
 
-            this.grpProxy.Location = new System.Drawing.Point(12, 510);
             this.grpProxy.Size = new System.Drawing.Size(488, 105);
             this.grpProxy.Text = "Proxy";
             this.grpProxy.Controls.Add(this.chkUseProxy);
@@ -266,33 +296,64 @@ namespace BingWallpaperApp
             this.txtProxyPassword.Size = new System.Drawing.Size(150, 20);
             this.txtProxyPassword.UseSystemPasswordChar = true;
 
-            this.btnSave.Location = new System.Drawing.Point(325, 630);
+            this.btnSave.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
+            this.btnSave.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.btnSave.Size = new System.Drawing.Size(75, 23);
             this.btnSave.Text = "Save";
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
 
-            this.btnCancel.Location = new System.Drawing.Point(410, 630);
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(6, 4, 0, 4);
+            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
 
+            this.tblRoot.AutoSize = true;
+            this.tblRoot.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.tblRoot.ColumnCount = 3;
+            this.tblRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.Dock = System.Windows.Forms.DockStyle.None;
+            this.tblRoot.Location = new System.Drawing.Point(0, 0);
+            this.tblRoot.MinimumSize = new System.Drawing.Size(514, 0);
+            this.tblRoot.Padding = new System.Windows.Forms.Padding(12);
+            this.tblRoot.RowCount = 8;
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRoot.Controls.Add(this.lblInterval, 0, 0);
+            this.tblRoot.Controls.Add(this.numInterval, 1, 0);
+            this.tblRoot.Controls.Add(this.lblInventoryPath, 0, 1);
+            this.tblRoot.Controls.Add(this.txtInventoryPath, 1, 1);
+            this.tblRoot.Controls.Add(this.btnBrowse, 2, 1);
+            this.tblRoot.Controls.Add(this.lblImageSource, 0, 2);
+            this.tblRoot.Controls.Add(this.cmbImageSource, 1, 2);
+            this.tblRoot.Controls.Add(this.grpBing, 0, 3);
+            this.tblRoot.SetColumnSpan(this.grpBing, 3);
+            this.tblRoot.Controls.Add(this.grpUnsplash, 0, 3);
+            this.tblRoot.SetColumnSpan(this.grpUnsplash, 3);
+            this.tblRoot.Controls.Add(this.grpSpotlight, 0, 3);
+            this.tblRoot.SetColumnSpan(this.grpSpotlight, 3);
+            this.tblRoot.Controls.Add(this.chkDiffMonitor, 0, 4);
+            this.tblRoot.SetColumnSpan(this.chkDiffMonitor, 3);
+            this.tblRoot.Controls.Add(this.chkUseLocalWhenOffline, 0, 5);
+            this.tblRoot.SetColumnSpan(this.chkUseLocalWhenOffline, 3);
+            this.tblRoot.Controls.Add(this.grpProxy, 0, 6);
+            this.tblRoot.SetColumnSpan(this.grpProxy, 3);
+            this.tblRoot.Controls.Add(this.btnSave, 1, 7);
+            this.tblRoot.Controls.Add(this.btnCancel, 2, 7);
+
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(514, 670);
-            this.Controls.Add(this.lblInterval);
-            this.Controls.Add(this.numInterval);
-            this.Controls.Add(this.grpBing);
-            this.Controls.Add(this.lblInventoryPath);
-            this.Controls.Add(this.txtInventoryPath);
-            this.Controls.Add(this.btnBrowse);
-            this.Controls.Add(this.lblImageSource);
-            this.Controls.Add(this.cmbImageSource);
-            this.Controls.Add(this.grpUnsplash);
-            this.Controls.Add(this.chkDiffMonitor);
-            this.Controls.Add(this.chkUseLocalWhenOffline);
-            this.Controls.Add(this.grpProxy);
-            this.Controls.Add(this.btnSave);
-            this.Controls.Add(this.btnCancel);
+            this.AutoSize = true;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.Controls.Add(this.tblRoot);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -309,6 +370,10 @@ namespace BingWallpaperApp
             this.grpBing.PerformLayout();
             this.grpUnsplash.ResumeLayout(false);
             this.grpUnsplash.PerformLayout();
+            this.grpSpotlight.ResumeLayout(false);
+            this.grpSpotlight.PerformLayout();
+            this.tblRoot.ResumeLayout(false);
+            this.tblRoot.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -357,5 +422,11 @@ namespace BingWallpaperApp
         private System.Windows.Forms.Label lblUnsplashNRS;
         private System.Windows.Forms.CheckBox chkUnsplashNRS;
         private System.Windows.Forms.NumericUpDown numUnsplashNRS;
+        private System.Windows.Forms.GroupBox grpSpotlight;
+        private System.Windows.Forms.Label lblSpotlightLocale;
+        private System.Windows.Forms.ComboBox cmbSpotlightLocale;
+        private System.Windows.Forms.Label lblSpotlightApi;
+        private System.Windows.Forms.ComboBox cmbSpotlightApi;
+        private System.Windows.Forms.TableLayoutPanel tblRoot;
     }
 }

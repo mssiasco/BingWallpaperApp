@@ -29,6 +29,8 @@ namespace BingWallpaperApp
         public bool UnsplashQualityEnabled { get; set; } = true;
         public bool UnsplashNREnabled { get; set; } = true;
         public bool UnsplashNRSEnabled { get; set; } = true;
+        public string SpotlightLocale { get; set; } = "Auto";
+        public string SpotlightApiVersion { get; set; } = "v4";
         public bool UseLocalWhenOffline { get; set; } = true;
 
         private static readonly string SettingsDir = Path.Combine(
